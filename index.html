@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SSLD Varshney Institute</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="login-style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="login-card">
+            <div class="college-side">
+                <div class="content-box">
+                    <img src="https://www.ssldv.ac.in/assets/images/Deep-logo.png" alt="Logo" class="logo-img">
+                    <h1 class="moving-text">SSLD VARSHNEY</h1>
+                    <h3>Institute of Management and Engineering</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> Aligarh, Uttar Pradesh</p>
+                </div>
+            </div>
+
+            <div class="form-side">
+                <form id="loginForm" action="dashboard.html">
+                    <h2>Welcome Back</h2>
+                    <p class="tagline">Enter your details to access the portal</p>
+
+                    <div class="input-container">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <select id="userRole" required>
+                            <option value="" disabled selected>Select Role</option>
+                            <option value="teacher">Teacher</option>
+                            <option value="student">Student</option>
+                        </select>
+                    </div>
+
+                    <div class="input-container">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+
+                    <div class="input-container">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Password" required>
+                    </div>
+
+                    <div class="extra-options">
+                        <label><input type="checkbox"> Remember me</label>
+                        <a href="#">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="login-btn">SIGN IN</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function() {
+            const role = document.getElementById('userRole').value;
+            localStorage.setItem('userRole', role);
+        });
+    </script>
+</body>
+</html>

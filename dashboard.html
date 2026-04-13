@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniManage Ultimate | SSLDV Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="main-header">
+    <div class="header-overlay">
+        <div class="moving-title-container">
+            <h1 class="college-name animated-text">
+                SSLD VARSHNEY INSTITUTE OF MANAGEMENT AND ENGINEERING
+            </h1>
+        </div>
+        <p class="welcome-text">Faculty & Student Interactive Portal</p>
+    </div>
+</header>
+
+    <main class="container">
+
+<div class="top-bar">
+    <div class="user-info">
+        <i class="fa-solid fa-circle-user"></i>
+        <span id="displayRole">User</span>
+    </div>
+    <button class="logout-btn" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </button>
+</div>
+
+
+        
+        <section class="card course-section">
+            <h2><i class="fa-solid fa-book"></i> Course Management</h2>
+            <div class="controls-row">
+                <input type="text" id="newCourseName" placeholder="New Course Name">
+                <input type="number" id="courseDuration" placeholder="Duration (Years)">
+                <button class="btn-course" onclick="addCourse()">Add Course</button>
+            </div>
+            <div class="course-grid" id="courseGrid"></div>
+        </section>
+
+        <section class="card result-section">
+            <h2><i class="fa-solid fa-graduation-cap"></i> Examination Results</h2>
+            <div class="result-box">
+                <div class="grid-inputs">
+                    <input type="text" id="resRoll" placeholder="Roll Number">
+                    <input type="text" id="resCourse" placeholder="Course">
+                    <select id="resYear">
+                        <option>1st Year</option><option>2nd Year</option>
+                        <option>3rd Year</option><option>4th Year</option>
+                    </select>
+                    <input type="text" id="resSession" placeholder="Session (e.g. 2024-25)">
+                </div>
+                <button class="btn-result" onclick="checkResult()">Search Result</button>
+                <div id="resultDisplay" class="result-output"></div>
+            </div>
+        </section>
+
+        <section class="card faculty-section">
+            <h2><i class="fa-solid fa-chalkboard-user"></i> Faculty Members</h2>
+            <div class="controls-row">
+                <input type="text" id="facName" placeholder="Teacher Name">
+                <input type="text" id="facDept" placeholder="Department">
+                <button class="btn-primary" onclick="addFaculty()">Add Faculty</button>
+            </div>
+            <div id="facultyGrid" class="faculty-grid"></div>
+        </section>
+
+       <section class="card attendance-section">
+    <h2><i class="fa-solid fa-user-check"></i> Smart Attendance Portal</h2>
+    
+    <div id="teacherControls" class="attendance-controls">
+        <div class="controls-row">
+            <input type="text" id="attSubject" placeholder="Subject Name">
+            <select id="attCourse">
+                <option value="">Select Course</option>
+                <option>BTECH</option>
+                <option>BCA</option>
+                <option>BCOM</option>
+                <option>BBA</option>
+                <option>BA</option>
+                <option>MBA</option>
+                <option>BSC 1</option>
+                <option>BSC 2</option>
+            </select>
+            <input type="date" id="attDate">
+        </div>
+        <button class="btn-notice" style="width: 100%;" onclick="generateAttendanceList()">
+            Generate Student List
+        </button>
+    </div>
+
+    <div class="table-responsive">
+        <table id="attendanceTable">
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="attendanceBody">
+                </tbody>
+        </table>
+    </div>
+</section>
+
+        <section class="card upload-section">
+            <h2><i class="fa-solid fa-cloud-arrow-up"></i> Resources & Notes</h2>
+            <div class="grid-2">
+                <div class="form-container">
+                    <input type="text" id="docTitle" placeholder="Document Title">
+                    <input type="text" id="docCourse" placeholder="Course & Year">
+                    <input type="password" id="docPass" placeholder="Password (Optional)">
+                    <input type="file" id="fileInput">
+                    <button class="btn-primary" onclick="alert('File Uploaded!')">Upload to Cloud</button>
+                </div>
+                <div class="recent-files">
+                    <h3>Shared Files</h3>
+                    <div id="fileList">
+                        <div class="file-item"><i class="fa-solid fa-file-pdf"></i> Unit-1_Notes.pdf</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card notice-board">
+            <h2><i class="fa-solid fa-bullhorn"></i> Campus Notices</h2>
+            <textarea id="noticeInput" placeholder="Post a notice..."></textarea>
+            <button class="btn-notice" onclick="postNotice()">Post Notice</button>
+            <div id="noticeDisplay"></div>
+        </section>
+
+        <section class="card fee-portal">
+            <h2><i class="fa-solid fa-indian-rupee-sign"></i> Fee Management</h2>
+            <div class="grid-2">
+                <input type="text" placeholder="Student ID">
+                <button class="btn-fee">View Status</button>
+            </div>
+        </section>
+
+        <section class="card timetable-section">
+            <h2><i class="fa-solid fa-calendar-days"></i> Timetables</h2>
+            <div class="timetable-controls">
+                <input type="text" id="courseName" placeholder="Course Name">
+                <button class="btn-primary" onclick="saveCurrentTimetable()">Save Timetable</button>
+            </div>
+            <div class="grid-timetable">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr><th>Day</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th class="lunch-head">LUNCH</th><th>P5</th><th>P6</th><th>P7</th></tr>
+                        </thead>
+                        <tbody id="timetableBody"></tbody>
+                    </table>
+                </div>
+                <div class="saved-list">
+                    <h3>All Timetables</h3>
+                    <div id="savedTimetablesContainer"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
